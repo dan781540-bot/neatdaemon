@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neatdaemon"
+version = "0.1.0"
+description = "A local-first AI assistant that organizes files in your Downloads folder."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "NeatDaemon contributors" }]
+keywords = ["files", "organizer", "ollama", "local-ai"]
+dependencies = [
+    "watchdog>=4.0.0,<7",
+    "openai>=1.50.0,<3",
+    "pypdf>=4.2.0,<7",
+    "pillow>=10.2.0",
+    "typer>=0.12.0,<1",
+    "rich>=13.7.0,<15",
+]
+
+[project.scripts]
+neatdaemon = "neatdaemon.cli:app"
+neatdaemon-gui = "neatdaemon.desktop:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["neatdaemon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
