@@ -1,0 +1,52 @@
+name: Build NeatDaemon for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "neatdaemon/**"
+      - "pyproject.toml"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install project and build tool
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install . pyinstaller
+
+      - name: Create launcher
+        shell: pwsh
+        run: |
+          @'
+          from neatdaemon.desktop import main
+
+          if __name__ == "__main__":
+              main()
+          '@ | Set-Content -Encoding utf8 run_neatdaemon_gui.py
+
+      - name: Build Windows executable
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name NeatDaemon run_neatdaemon_gui.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeatDaemon-Windows
+          path: dist/NeatDaemon.exe
+          if-no-files-found: error
+          retention-days: 14
