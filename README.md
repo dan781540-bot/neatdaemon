@@ -85,6 +85,27 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 neatdaemon --help
 ```
+Desktop GUI
+
+NeatDaemon includes a simple desktop interface built with Python Tkinter.
+
+Features:
+
+- Choose source and destination folders.
+- Preview the proposed file organization before making changes.
+- Review AI explanations for each proposed move.
+- Explicitly confirm file transfers.
+- Attempt to undo the latest transfer.
+- Configure the AI model and API endpoint.
+- Remote endpoints require explicit opt-in.
+
+Run the desktop interface:
+
+neatdaemon-gui
+
+The default configuration expects a local Ollama-compatible endpoint at "http://localhost:11434/v1".
+
+Important: Always review the preview before confirming file transfers.
 
 ## License
 
