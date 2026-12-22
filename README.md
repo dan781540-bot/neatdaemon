@@ -110,3 +110,15 @@ Important: Always review the preview before confirming file transfers.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Building the Windows executable
+
+The repository includes a GitHub Actions workflow for building the desktop app.
+Open the Actions tab, choose Build NeatDaemon for Windows, and select
+Run workflow. When the run completes, download the NeatDaemon-Windows
+artifact from the run summary.
+
+
+The executable contains the Python application, but it does not bundle an AI
+model or Ollama. Install and start Ollama separately, then use a compatible
+model and the default local endpoint (http://localhost:11434/v1).
